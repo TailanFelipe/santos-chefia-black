@@ -30,6 +30,14 @@
   .degrau b { font-family:'Archivo Black',sans-serif; font-size:24px; }
   .degrau.top b { color:var(--branco); background:var(--vermelho); padding:2px 10px; border-radius:6px; }
   .obs { font-size:15px; color:var(--cinza); margin-top:12px; line-height:1.4; }
+  .conta { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-top:1px solid #2A2A2A; font-size:18px; font-weight:600; }
+  .conta div { text-align:right; }
+  .conta s { color:var(--cinza); font-size:15px; display:block; }
+  .conta b { font-family:'Archivo Black',sans-serif; font-size:24px; display:block; }
+  .conta small { color:var(--cinza); font-size:14px; display:block; }
+  .conta.top b { color:#fff; background:var(--vermelho); padding:2px 10px; border-radius:6px; display:inline-block; }
+  .economia { margin-top:14px; padding:14px; border-radius:12px; background:var(--zap); font-size:18px; font-weight:600; text-align:center; }
+  .economia b { font-family:'Archivo Black',sans-serif; }
   .grade { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .grade a { display:block; border-radius:14px; overflow:hidden; background:#171717; }
   .grade img { width:100%; aspect-ratio:9/16; object-fit:cover; display:block; }
@@ -58,6 +66,15 @@
     <div class="degrau"><span>2 peças</span><b>15% OFF</b></div>
     <div class="degrau top"><span>3 peças ou mais</span><b>30% OFF</b></div>
     <p class="obs">Camisetas, gola polo, shorts, calças, bonés, sapatos, sandálias e tudo o que tem na loja.</p>
+  </section>
+
+  <section class="bloco">
+    <h2>Faz a conta com a gente</h2>
+    <p class="obs" style="margin:0 0 6px">Exemplo com uma camiseta de <b style="color:#fff">R$ 110</b>:</p>
+    <div class="conta"><span>1 peça</span><div><s>R$ 110,00</s><b>R$ 104,50</b></div></div>
+    <div class="conta"><span>2 peças</span><div><s>R$ 220,00</s><b>R$ 187,00</b><small>R$ 93,50 cada</small></div></div>
+    <div class="conta top"><span>3 peças</span><div><s>R$ 330,00</s><b>R$ 231,00</b><small>R$ 77,00 cada</small></div></div>
+    <p class="economia">Levando 3, você economiza <b style="white-space:nowrap">R$ 99,00</b></p>
   </section>
 
   <section class="grade">
