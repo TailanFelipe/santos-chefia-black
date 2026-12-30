@@ -170,8 +170,9 @@
 </div>
 
 <script>
-/* Contatos vão por e-mail (por enquanto o do Tailan) via FormSubmit (o 1º envio pede ativação no e-mail dele). */
-const DESTINO = "https://formsubmit.co/ajax/tailanf91@gmail.com";
+/* Contatos vão para o Google Formulário "Santos Chefia – Ano novo (cadastros da página)" (Drive do Tailan). */
+const DESTINO = "https://docs.google.com/forms/d/e/1FAIpQLSfRbOht8M9CiCPnaJ2V8d_D-5jxlZxMj0kJHmKJWRI9OtNd4Q/formResponse";
+const CAMPOS = { nome: "entry.1903491007", cidade: "entry.389130418", whatsapp: "entry.1241920714" };
 const LOJA = "5587996469425";
 (function () {
   const portao = document.getElementById('portao'), form = document.getElementById('form-entrada');
@@ -200,9 +201,9 @@ const LOJA = "5587996469425";
     msg.textContent = '';
     try { localStorage.setItem('sc_lead_anonovo', JSON.stringify(d)); } catch (e) {}
     if (DESTINO) {
-      const corpo = { Nome: d.nome, Cidade: d.cidade, WhatsApp: zap.value, Página: 'Ano novo', 'Abrir conversa': `https://wa.me/55${d.whatsapp}`,
-                      _subject: `Novo contato da página de ano novo: ${d.nome} (${d.cidade})`, _template: 'table', _captcha: 'false' };
-      try { fetch(DESTINO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(corpo), keepalive: true }).catch(() => {}); } catch (e) {}
+      const f = new URLSearchParams();
+      f.append(CAMPOS.nome, d.nome); f.append(CAMPOS.cidade, d.cidade); f.append(CAMPOS.whatsapp, zap.value);
+      try { fetch(DESTINO, { method: 'POST', mode: 'no-cors', body: f, keepalive: true }).catch(() => {}); } catch (e) {}
     }
     if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'anonovo-formulario', title: 'Formulário preenchido (Ano novo)', event: true });
     entrar(d);
