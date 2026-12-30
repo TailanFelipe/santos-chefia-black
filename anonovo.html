@@ -23,8 +23,6 @@
   .heroi .wrap { position:relative; z-index:2; width:100%; padding-bottom:26px; }
   .logo { position:absolute; z-index:2; top:22px; left:20px; width:96px; height:auto; }
   .loja { font-weight:700; font-size:15px; color:#EDEDED; }
-  .ola { font-family:'Poppins',sans-serif; font-weight:700; font-size:22px; line-height:1.2; margin-top:12px; }
-  .ola b { color:var(--vermelho); background:#fff; padding:0 8px; border-radius:4px; }
   h1 { font-family:'Poppins',sans-serif; font-weight:800; font-size:48px; line-height:1; margin-top:10px; }
   h1 span { display:inline-block; background:var(--vermelho); padding:2px 12px; margin-top:8px; }
 
@@ -115,14 +113,13 @@
   <img class="logo" src="img/logo.png" alt="Santos Chefia">
   <div class="wrap">
     <div class="loja">Lajedo-PE · @santoschefia</div>
-    <p class="ola" id="ola" hidden></p>
     <h1>Seu ano novo<br><span>começa aqui</span></h1>
   </div>
 </section>
 
 <div class="wrap">
   <p class="chamada">Camiseta branca, boné e short: o look da virada tá separado na Chefia. <b>Coleção 2026</b> acabou de chegar e tá saindo rápido.</p>
-  <div class="entrega"><strong>0800</strong><span><b>Entrega grátis em Lajedo</b><em id="entrega-txt" style="font-style:normal">Comprou, a Chefia leva até você sem pagar nada.</em></span></div>
+  <div class="entrega"><strong>0800</strong><span><b>Entrega grátis em Lajedo</b>Comprou, a Chefia leva até você sem pagar nada.</span></div>
   <a class="btn topo-btn zap" data-goatcounter-click="anonovo-whats-topo" data-goatcounter-title="Clique no WhatsApp (Ano novo, topo)" href="https://wa.me/5587996469425?text=Fala%2C%20Manuel%2C%20quero%20meu%20look%20de%20ano%20novo%20na%20Santos%20Chefia." target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
     Quero meu look de ano novo
@@ -159,7 +156,7 @@
   </section>
 
   <section class="fim">
-    <p id="fim-txt">A melhor de Pernambuco não para. Vem pra cá!</p>
+    <p>A melhor de Pernambuco não para. Vem pra cá!</p>
     <a class="btn2" href="https://santoschefia.kyte.site/" target="_blank" rel="noopener">Ver o catálogo completo da loja</a>
   </section>
   <footer>Santos Chefia · @santoschefia</footer>
@@ -181,22 +178,8 @@ const LOJA = "5587996469425";
   const portao = document.getElementById('portao'), form = document.getElementById('form-entrada');
   const nome = document.getElementById('f-nome'), cidade = document.getElementById('f-cidade'), zap = document.getElementById('f-zap'), msg = document.getElementById('f-msg');
   function personalizar(d) {
-    const t = `Fala, Manuel! Sou ${d.nome}, de ${d.cidade}, e quero meu look de ano novo na Santos Chefia.`;
+    const t = `Olá, Manuel! Vim pelo site de Ano Novo da Santos Chefia.\n\n*Nome:* ${d.nome}\n*Cidade:* ${d.cidade}\n*WhatsApp:* ${d.zapFmt || d.whatsapp}\n\nQuero meu look da virada!`;
     document.querySelectorAll('a.zap').forEach(a => a.href = `https://wa.me/${LOJA}?text=${encodeURIComponent(t)}`);
-    // mensagem com o nome de quem preencheu (textContent: nada do que a pessoa digita vira HTML)
-    const cap = x => x.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
-    const primeiro = cap(String(d.nome || '').trim().split(/\s+/)[0] || '');
-    const cid = cap(String(d.cidade || '').trim());
-    if (!primeiro) return;
-    const ola = document.getElementById('ola'), b = document.createElement('b');
-    b.textContent = primeiro;
-    ola.replaceChildren('Fala, ', b, '! O look da virada tá separado pra você.');
-    ola.hidden = false;
-    const lajedo = cid.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === 'lajedo';
-    document.getElementById('entrega-txt').textContent = lajedo
-      ? `${primeiro}, você é daqui: comprou, a Chefia leva até sua casa sem pagar nada.`
-      : `Comprou, a Chefia leva até você sem pagar nada. De ${cid}? Chama no WhatsApp que a gente combina.`;
-    document.getElementById('fim-txt').textContent = `Feliz ano novo, ${primeiro}! A melhor de Pernambuco te espera.`;
   }
   function entrar(d) { personalizar(d); portao.hidden = true; document.body.classList.remove('travado'); window.scrollTo(0, 0); }
   try { const salvo = JSON.parse(localStorage.getItem('sc_lead_anonovo') || 'null'); if (salvo) { entrar(salvo); return; } } catch (e) {}
@@ -209,7 +192,7 @@ const LOJA = "5587996469425";
   form.addEventListener('submit', ev => {
     ev.preventDefault();
     [nome, cidade, zap].forEach(i => i.classList.remove('erro'));
-    const d = { nome: nome.value.trim(), cidade: cidade.value.trim(), whatsapp: zap.value.replace(/\D/g, ''), pagina: 'anonovo', quando: new Date().toISOString() };
+    const d = { nome: nome.value.trim(), cidade: cidade.value.trim(), whatsapp: zap.value.replace(/\D/g, ''), zapFmt: zap.value, pagina: 'anonovo', quando: new Date().toISOString() };
     let ruim = null;
     if (d.nome.length < 2) ruim = [nome, 'Coloca seu nome.'];
     else if (d.cidade.length < 2) ruim = [cidade, 'Coloca sua cidade.'];
