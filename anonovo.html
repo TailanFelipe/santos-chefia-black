@@ -7,7 +7,7 @@
 <meta name="description" content="Coleção de fim de ano da Santos Chefia em Lajedo-PE: camisetas brancas, bonés e shorts pra virada. Chame no WhatsApp.">
 <meta property="og:title" content="Seu ano novo começa na Santos Chefia">
 <meta property="og:description" content="Camiseta branca, boné e short: o look da virada tá separado. Entrega grátis em Lajedo. Chame no WhatsApp.">
-<meta property="og:image" content="img/anonovo/heroi.jpg">
+<meta property="og:image" content="https://tailanfelipe.github.io/santos-chefia-black/img/anonovo/heroi.jpg">
 <meta name="theme-color" content="#E3141B">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -69,44 +69,27 @@
     h1 { font-size:60px; }
   }
 
-  /* portão: formulário antes de entrar */
-  body.travado { overflow:hidden; }
-  .portao { position:fixed; inset:0; z-index:50; background:var(--preto); overflow:auto; display:flex; }
-  .portao[hidden] { display:none; }
-  .portao .fundo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.22; }
-  .portao .caixa { position:relative; z-index:2; width:100%; max-width:440px; margin:auto; padding:28px 20px 34px; }
-  .portao .logo2 { width:84px; height:auto; display:block; }
-  .portao h2 { margin:16px 0 16px; font-size:36px; line-height:1.02; }
-  .portao h2 span { background:var(--vermelho); padding:0 10px; }
-  .portao .sub { margin-top:14px; font-size:17px; font-weight:600; line-height:1.4; color:#EDEDED; margin-bottom:20px; }
-  .portao label { display:block; font-size:15px; font-weight:700; margin:14px 0 6px; }
-  .portao input { width:100%; height:56px; border-radius:12px; border:2px solid transparent; background:#fff; color:var(--preto); font:600 18px 'Inter',sans-serif; padding:0 16px; outline:none; }
-  .portao input:focus { border-color:var(--vermelho); }
-  .portao input.erro { border-color:var(--vermelho); background:#FFF1F1; }
-  .portao .msg { color:#FF6B6B; font-size:14px; font-weight:600; min-height:20px; margin-top:8px; }
-  .portao button { margin-top:12px; width:100%; height:62px; border:none; border-radius:14px; background:var(--vermelho); color:#fff; font:800 21px 'Poppins',sans-serif; cursor:pointer; }
-  .portao .lgpd { font-size:13px; color:var(--cinza); line-height:1.4; margin-top:14px; text-align:center; }
+  /* vídeo da oferta com botão de som */
+  .oferta { position:relative; max-width:400px; margin:0 auto; border-radius:18px; overflow:hidden; aspect-ratio:9/16; background:#171717; }
+  .oferta video { width:100%; height:100%; object-fit:cover; display:block; cursor:pointer; }
+  .oferta button { position:absolute; right:14px; top:14px; display:flex; align-items:center; gap:8px; height:48px; padding:0 16px 0 12px; border:none; border-radius:24px; background:#fff; color:var(--preto); font:700 16px 'Inter',sans-serif; cursor:pointer; }
+  .oferta button svg { width:24px; height:24px; }
+  .oferta button .on, .oferta button[aria-pressed="true"] .off { display:none; }
+  .oferta button[aria-pressed="true"] .on { display:inline; }
+
+  /* cadastro opcional, no fim da página */
+  .cadastro h2 { line-height:1.3; font-size:25px; }
+  .cadastro h2 span { white-space:nowrap; display:inline-block; line-height:1.2; }
+  .cadastro label { display:block; font-size:15px; font-weight:700; margin:14px 0 6px; }
+  .cadastro input { width:100%; height:56px; border-radius:12px; border:2px solid transparent; background:#fff; color:var(--preto); font:600 18px 'Inter',sans-serif; padding:0 16px; outline:none; }
+  .cadastro input:focus, .cadastro input.erro { border-color:var(--vermelho); }
+  .cadastro p { font-size:16px; line-height:1.4; }
+  .cadastro .msg { color:#FF6B6B; font-size:14px; font-weight:600; margin-top:8px; }
+  .cadastro button { margin-top:14px; width:100%; height:58px; border:none; border-radius:14px; background:var(--vermelho); color:#fff; font:800 19px 'Poppins',sans-serif; cursor:pointer; }
+  .cadastro .lgpd { font-size:13px; color:var(--cinza); margin-top:12px; }
 </style>
 </head>
-<body class="travado">
-
-<div class="portao" id="portao">
-  <video class="fundo" src="img/anonovo/heroi.mp4" poster="img/anonovo/heroi.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
-  <form class="caixa" id="form-entrada" novalidate>
-    <img class="logo2" src="img/logo.png" alt="Santos Chefia">
-    <h2>Seu ano novo<br><span>começa aqui</span></h2>
-    <p class="sub">Preenche rapidinho pra ver o look da virada que a Chefia separou.</p>
-    <label for="f-nome">Seu nome</label>
-    <input id="f-nome" name="nome" autocomplete="given-name" placeholder="Como você se chama?" required>
-    <label for="f-cidade">Sua cidade</label>
-    <input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="Ex.: Lajedo" required>
-    <label for="f-zap">Seu WhatsApp</label>
-    <input id="f-zap" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(87) 99999-9999" required>
-    <div class="msg" id="f-msg" role="alert"></div>
-    <button type="submit">Ver o look da virada</button>
-    <p class="lgpd">Seus dados ficam só com a Santos Chefia, pra te atender e avisar das novidades.</p>
-  </form>
-</div>
+<body>
 
 <section class="heroi">
   <video class="foto" src="img/anonovo/heroi.mp4" poster="img/anonovo/heroi.jpg" autoplay muted loop playsinline preload="auto" aria-label="Look de virada na Santos Chefia: camiseta branca, boné e short"></video>
@@ -120,32 +103,52 @@
 <div class="wrap">
   <p class="chamada">Camiseta branca, boné e short: o look da virada tá separado na Chefia. <b>Coleção 2026</b> acabou de chegar e tá saindo rápido.</p>
   <div class="entrega"><strong>0800</strong><span><b>Entrega grátis em Lajedo</b>Comprou, a Chefia leva até você sem pagar nada.</span></div>
-  <a class="btn topo-btn zap" data-goatcounter-click="anonovo-whats-topo" data-goatcounter-title="Clique no WhatsApp (Ano novo, topo)" href="https://wa.me/5587996469425?text=Fala%2C%20Manuel%2C%20quero%20meu%20look%20de%20ano%20novo%20na%20Santos%20Chefia." target="_blank" rel="noopener">
+  <a class="btn topo-btn zap" data-goatcounter-click="anonovo-whats-topo" data-goatcounter-title="Clique no WhatsApp (Ano novo, topo)" href="https://wa.me/5587996469425?text=Ol%C3%A1%2C%20Manuel!%20Vim%20pelo%20site%20de%20Ano%20Novo%20da%20Santos%20Chefia%20e%20quero%20meu%20look%20da%20virada." target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
     Quero meu look de ano novo
   </a>
 
+  <h2>Olha o que chega <span>no teu WhatsApp</span></h2>
+  <div class="oferta" id="oferta">
+    <video id="v-oferta" data-src="img/anonovo/oferta.mp4" poster="img/anonovo/oferta.jpg" muted loop playsinline preload="none" aria-label="Simulação: a Santos Chefia manda uma oferta de camiseta no WhatsApp de quem deixou o número"></video>
+    <button type="button" id="b-som" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
+      <span>Ativar som</span>
+    </button>
+  </div>
+
+  <section class="bloco cadastro" id="cadastro">
+    <h2 id="f-titulo">Deixe seu número para receber <span>ofertas exclusivas</span> no WhatsApp</h2>
+    <form id="form-entrada" novalidate>
+      <label for="f-zap">Seu WhatsApp</label>
+      <input id="f-zap" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(87) 99999-9999">
+      <div class="msg" id="f-msg" role="alert"></div>
+      <button type="submit">Quero receber ofertas</button>
+      <p class="lgpd">Seu número fica só com a Santos Chefia.</p>
+    </form>
+  </section>
+
   <h2>O look da <span>virada</span></h2>
 
   <div class="peca">
-    <video src="img/anonovo/camiseta.mp4" poster="img/anonovo/camiseta.jpg" autoplay muted loop playsinline preload="auto" aria-label="Camiseta branca no cabide"></video>
+    <video data-src="img/anonovo/camiseta.mp4" poster="img/anonovo/camiseta.jpg" muted loop playsinline preload="none" aria-label="Camiseta branca no cabide"></video>
     <div class="txt"><div class="tag">A PEÇA CORINGA</div><h3>Camiseta branca</h3><p>Variedade de modelos com qualidade de verdade, do jeito que pede a noite da virada.</p></div>
   </div>
 
   <div class="dupla">
     <div class="peca">
-      <video src="img/anonovo/bones.mp4" poster="img/anonovo/bones.jpg" autoplay muted loop playsinline preload="auto" aria-label="Bonés na mesa da loja"></video>
+      <video data-src="img/anonovo/bones.mp4" poster="img/anonovo/bones.jpg" muted loop playsinline preload="none" aria-label="Bonés na mesa da loja"></video>
       <div class="txt"><div class="tag">COMPLETA</div><h3>Bonés</h3></div>
     </div>
     <div class="peca">
-      <video src="img/anonovo/shorts.mp4" poster="img/anonovo/shorts.jpg" autoplay muted loop playsinline preload="auto" aria-label="Short e chinelo"></video>
+      <video data-src="img/anonovo/shorts.mp4" poster="img/anonovo/shorts.jpg" muted loop playsinline preload="none" aria-label="Short e chinelo"></video>
       <div class="txt"><div class="tag">PRA PRAIA</div><h3>Shorts</h3></div>
     </div>
   </div>
 
   <div class="peca">
-    <video src="img/anonovo/arara.mp4" poster="img/anonovo/arara.jpg" autoplay muted loop playsinline preload="auto" aria-label="Arara cheia de camisetas na Santos Chefia"></video>
-    <div class="txt"><div class="tag">SAI RÁPIDO</div><h3>Arara cheia, novidade chegando direto</h3><p>O que é bom esgota. Garanta o seu antes da correria do dia 31.</p></div>
+    <video data-src="img/anonovo/arara.mp4" poster="img/anonovo/arara.jpg" muted loop playsinline preload="none" aria-label="Arara cheia de camisetas na Santos Chefia"></video>
+    <div class="txt"><div class="tag">SAI RÁPIDO</div><h3>Arara cheia, novidade chegando direto</h3><p>O que é bom esgota. Garanta o seu antes da virada.</p></div>
   </div>
 
   <section class="bloco">
@@ -163,7 +166,7 @@
 </div>
 
 <div class="fixo">
-  <a class="btn zap" data-goatcounter-click="anonovo-whats-final" data-goatcounter-title="Clique no WhatsApp (Ano novo, fixo)" href="https://wa.me/5587996469425?text=Fala%2C%20Manuel%2C%20quero%20meu%20look%20de%20ano%20novo%20na%20Santos%20Chefia." target="_blank" rel="noopener">
+  <a class="btn zap" data-goatcounter-click="anonovo-whats-final" data-goatcounter-title="Clique no WhatsApp (Ano novo, fixo)" href="https://wa.me/5587996469425?text=Ol%C3%A1%2C%20Manuel!%20Vim%20pelo%20site%20de%20Ano%20Novo%20da%20Santos%20Chefia%20e%20quero%20meu%20look%20da%20virada." target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
     Chamar no WhatsApp
   </a>
@@ -173,16 +176,10 @@
 /* Contatos vão para o Google Formulário "Santos Chefia – Ano novo (cadastros da página)" (Drive do Tailan). */
 const DESTINO = "https://docs.google.com/forms/d/e/1FAIpQLSfRbOht8M9CiCPnaJ2V8d_D-5jxlZxMj0kJHmKJWRI9OtNd4Q/formResponse";
 const CAMPOS = { nome: "entry.1903491007", cidade: "entry.389130418", whatsapp: "entry.1241920714" };
-const LOJA = "5587996469425";
 (function () {
-  const portao = document.getElementById('portao'), form = document.getElementById('form-entrada');
-  const nome = document.getElementById('f-nome'), cidade = document.getElementById('f-cidade'), zap = document.getElementById('f-zap'), msg = document.getElementById('f-msg');
-  function personalizar(d) {
-    const t = `Olá, Manuel! Vim pelo site de Ano Novo da Santos Chefia.\n\n*Nome:* ${d.nome}\n*Cidade:* ${d.cidade}\n*WhatsApp:* ${d.zapFmt || d.whatsapp}\n\nQuero meu look da virada!`;
-    document.querySelectorAll('a.zap').forEach(a => a.href = `https://wa.me/${LOJA}?text=${encodeURIComponent(t)}`);
-  }
-  function entrar(d) { personalizar(d); portao.hidden = true; document.body.classList.remove('travado'); window.scrollTo(0, 0); }
-  try { const salvo = JSON.parse(localStorage.getItem('sc_lead_anonovo') || 'null'); if (salvo) { entrar(salvo); return; } } catch (e) {}
+  const form = document.getElementById('form-entrada'), zap = document.getElementById('f-zap'), msg = document.getElementById('f-msg');
+  function pronto() { form.hidden = true; document.getElementById('f-titulo').textContent = 'Número anotado! As ofertas vão chegar no seu WhatsApp.'; }
+  try { if (localStorage.getItem('sc_lead_anonovo')) { pronto(); return; } } catch (e) {}
   zap.addEventListener('input', () => {
     let v = zap.value.replace(/\D/g, '').slice(0, 11);
     if (v.length > 7) v = `(${v.slice(0, 2)}) ${v.slice(2, v.length - 4)}-${v.slice(-4)}`;
@@ -191,22 +188,44 @@ const LOJA = "5587996469425";
   });
   form.addEventListener('submit', ev => {
     ev.preventDefault();
-    [nome, cidade, zap].forEach(i => i.classList.remove('erro'));
-    const d = { nome: nome.value.trim(), cidade: cidade.value.trim(), whatsapp: zap.value.replace(/\D/g, ''), zapFmt: zap.value, pagina: 'anonovo', quando: new Date().toISOString() };
-    let ruim = null;
-    if (d.nome.length < 2) ruim = [nome, 'Coloca seu nome.'];
-    else if (d.cidade.length < 2) ruim = [cidade, 'Coloca sua cidade.'];
-    else if (d.whatsapp.length < 10 || d.whatsapp.length > 11) ruim = [zap, 'Confere o WhatsApp com DDD, ex.: (87) 99999-9999.'];
-    if (ruim) { ruim[0].classList.add('erro'); ruim[0].focus(); msg.textContent = ruim[1]; return; }
-    msg.textContent = '';
-    try { localStorage.setItem('sc_lead_anonovo', JSON.stringify(d)); } catch (e) {}
-    if (DESTINO) {
-      const f = new URLSearchParams();
-      f.append(CAMPOS.nome, d.nome); f.append(CAMPOS.cidade, d.cidade); f.append(CAMPOS.whatsapp, zap.value);
-      try { fetch(DESTINO, { method: 'POST', mode: 'no-cors', body: f, keepalive: true }).catch(() => {}); } catch (e) {}
-    }
-    if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'anonovo-formulario', title: 'Formulário preenchido (Ano novo)', event: true });
-    entrar(d);
+    const n = zap.value.replace(/\D/g, '');
+    if (n.length < 10) { zap.classList.add('erro'); zap.focus(); msg.textContent = 'Confere o número com DDD, ex.: (87) 99999-9999.'; return; }
+    zap.classList.remove('erro'); msg.textContent = '';
+    try { localStorage.setItem('sc_lead_anonovo', JSON.stringify({ whatsapp: n, quando: new Date().toISOString() })); } catch (e) {}
+    const f = new URLSearchParams();
+    /* nome e cidade não são mais pedidos, mas o Google Formulário pode exigir os campos */
+    f.append(CAMPOS.nome, 'Lista de ofertas'); f.append(CAMPOS.cidade, 'Não informada'); f.append(CAMPOS.whatsapp, zap.value);
+    try { fetch(DESTINO, { method: 'POST', mode: 'no-cors', body: f, keepalive: true }).catch(() => {}); } catch (e) {}
+    if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'anonovo-ofertas', title: 'Número deixado para ofertas (Ano novo)', event: true });
+    pronto();
+  });
+})();
+</script>
+<script>
+/* vídeos: carrega e toca só o que está na tela */
+(function () {
+  const vs = document.querySelectorAll('video[data-src]');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) v.pause();
+  }), { rootMargin: '150px' });
+  vs.forEach(v => io.observe(v));
+})();
+/* som do vídeo da oferta: começa mudo (exigência dos celulares) e liga no toque */
+(function () {
+  const v = document.getElementById('v-oferta'), b = document.getElementById('b-som'), t = b.querySelector('span');
+  function som(liga) {
+    v.muted = !liga; b.setAttribute('aria-pressed', liga); t.textContent = liga ? 'Desligar som' : 'Ativar som';
+    if (liga) { if (!v.src) v.src = v.dataset.src; v.currentTime = 0; v.play().catch(() => {}); }
+  }
+  b.addEventListener('click', () => {
+    som(v.muted);
+    if (!v.muted && window.goatcounter && goatcounter.count) goatcounter.count({ path: 'anonovo-som-oferta', title: 'Ligou o som do vídeo (Ano novo)', event: true });
+  });
+  /* no fim o vídeo mostra o cadastro: tocar ali leva ao campo de verdade */
+  v.addEventListener('click', () => {
+    if (v.currentTime > 14.4) { document.getElementById('cadastro').scrollIntoView({ behavior: 'smooth', block: 'center' }); const z = document.getElementById('f-zap'); if (z.offsetParent) z.focus({ preventScroll: true }); }
+    else som(v.muted);
   });
 })();
 </script>
