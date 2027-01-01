@@ -111,7 +111,7 @@
 </section>
 
 <section class="heroi">
-  <video class="foto" data-src="img/anonovo/heroi.mp4" poster="img/anonovo/heroi.jpg" muted loop playsinline preload="none" aria-label="Look de virada na Santos Chefia: camiseta branca, boné e short"></video>
+  <video class="foto" data-src="img/anonovo/heroi.mp4" data-poster="img/anonovo/heroi.jpg" muted loop playsinline preload="none" aria-label="Look de virada na Santos Chefia: camiseta branca, boné e short"></video>
   <div class="wrap">
     <div class="loja">Lajedo-PE · @santoschefia</div>
     <h1>Seu ano novo<br><span>começa aqui</span></h1>
@@ -129,23 +129,23 @@
   <h2>O look da <span>virada</span></h2>
 
   <div class="peca">
-    <video data-src="img/anonovo/camiseta.mp4" poster="img/anonovo/camiseta.jpg" muted loop playsinline preload="none" aria-label="Camiseta branca no cabide"></video>
+    <video data-src="img/anonovo/camiseta.mp4" data-poster="img/anonovo/camiseta.jpg" muted loop playsinline preload="none" aria-label="Camiseta branca no cabide"></video>
     <div class="txt"><div class="tag">A PEÇA CORINGA</div><h3>Camiseta branca</h3><p>Variedade de modelos com qualidade de verdade, do jeito que pede a noite da virada.</p></div>
   </div>
 
   <div class="dupla">
     <div class="peca">
-      <video data-src="img/anonovo/bones.mp4" poster="img/anonovo/bones.jpg" muted loop playsinline preload="none" aria-label="Bonés na mesa da loja"></video>
+      <video data-src="img/anonovo/bones.mp4" data-poster="img/anonovo/bones.jpg" muted loop playsinline preload="none" aria-label="Bonés na mesa da loja"></video>
       <div class="txt"><div class="tag">COMPLETA</div><h3>Bonés</h3></div>
     </div>
     <div class="peca">
-      <video data-src="img/anonovo/shorts.mp4" poster="img/anonovo/shorts.jpg" muted loop playsinline preload="none" aria-label="Short e chinelo"></video>
+      <video data-src="img/anonovo/shorts.mp4" data-poster="img/anonovo/shorts.jpg" muted loop playsinline preload="none" aria-label="Short e chinelo"></video>
       <div class="txt"><div class="tag">PRA PRAIA</div><h3>Shorts</h3></div>
     </div>
   </div>
 
   <div class="peca">
-    <video data-src="img/anonovo/arara.mp4" poster="img/anonovo/arara.jpg" muted loop playsinline preload="none" aria-label="Arara cheia de camisetas na Santos Chefia"></video>
+    <video data-src="img/anonovo/arara.mp4" data-poster="img/anonovo/arara.jpg" muted loop playsinline preload="none" aria-label="Arara cheia de camisetas na Santos Chefia"></video>
     <div class="txt"><div class="tag">SAI RÁPIDO</div><h3>Arara cheia, novidade chegando direto</h3><p>O que é bom esgota. Garanta o seu antes da virada.</p></div>
   </div>
 
@@ -208,6 +208,10 @@ const CAMPOS = { nome: "entry.1903491007", cidade: "entry.389130418", whatsapp: 
     if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) v.pause();
   }), { rootMargin: '150px' });
   vs.forEach(v => io.observe(v));
+  /* fotos de baixo só depois que o vídeo do topo começou (ou 2,5 s), pra não disputar a internet com ele */
+  const fotos = () => vs.forEach(v => { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; });
+  document.getElementById('v-oferta').addEventListener('playing', fotos, { once: true });
+  setTimeout(fotos, 2500);
   /* celular em economia de bateria segura o vídeo: toca no primeiro toque */
   const o = document.getElementById('v-oferta');
   document.addEventListener('touchstart', () => { if (o.paused) o.play().catch(() => {}); }, { once: true, passive: true });
